@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animated Sankey Flow</title>
+  <link rel="stylesheet" href="css/sankey-flow.css">
+</head>
+<body>
+  <div class="demo-header">
+    <h1>Animated Sankey Flow</h1>
+    <p>従業員の部門間異動 — 1粒子 = 1人</p>
+  </div>
+
+  <section class="demo-section">
+    <h2>全部門からの異動</h2>
+    <div class="demo-legend">
+      <div class="demo-legend-item">
+        <div class="demo-legend-swatch" style="background: #e85d75"></div>
+        <span>シニア (10年以上)</span>
+      </div>
+      <div class="demo-legend-item">
+        <div class="demo-legend-swatch" style="background: #4a90d9"></div>
+        <span>ジュニア (10年未満)</span>
+      </div>
+    </div>
+    <div id="chart"></div>
+    <div class="demo-controls">
+      <button onclick="chart.play()">Play</button>
+      <button onclick="chart.reset()">Reset</button>
+    </div>
+  </section>
+
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/regl@2.1.0/dist/regl.min.js"></script>
+  <script type="module">
+    import { SankeyFlow } from './js/sankey-flow.js?v=6';
+
+    const chart = new SankeyFlow('#chart', {
+      particleMode: 'exact',
+      particleScale: 1,
+      particleSize: 8,
+      showReplayButton: true,
+    });
+    await chart.init('data/department-transfer.json');
+    window.chart = chart;
+  </script>
+</body>
+</html>

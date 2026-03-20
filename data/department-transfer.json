@@ -1,0 +1,81 @@
+{
+  "sourceLabel": "異動元部門",
+  "targetLabel": "異動先部門",
+  "groups": [
+    { "key": "senior", "label": "シニア (10年以上)", "color": "#e85d75" },
+    { "key": "junior", "label": "ジュニア (10年未満)", "color": "#4a90d9" }
+  ],
+  "nodes": {
+    "source": [
+      { "id": "sales", "label": "営業" },
+      { "id": "eng", "label": "開発" },
+      { "id": "mktg", "label": "マーケティング" },
+      { "id": "ops", "label": "業務・管理" }
+    ],
+    "target": [
+      { "id": "sales", "label": "営業" },
+      { "id": "eng", "label": "開発" },
+      { "id": "mktg", "label": "マーケティング" },
+      { "id": "ops", "label": "業務・管理" },
+      { "id": "mgmt", "label": "経営企画" },
+      { "id": "left", "label": "退職" }
+    ]
+  },
+  "flows": [
+    { "source": "sales", "target": "sales",  "group": "senior", "value": 38 },
+    { "source": "sales", "target": "eng",    "group": "senior", "value": 5 },
+    { "source": "sales", "target": "mktg",   "group": "senior", "value": 12 },
+    { "source": "sales", "target": "ops",    "group": "senior", "value": 4 },
+    { "source": "sales", "target": "mgmt",   "group": "senior", "value": 15 },
+    { "source": "sales", "target": "left",   "group": "senior", "value": 6 },
+
+    { "source": "sales", "target": "sales",  "group": "junior", "value": 52 },
+    { "source": "sales", "target": "eng",    "group": "junior", "value": 8 },
+    { "source": "sales", "target": "mktg",   "group": "junior", "value": 18 },
+    { "source": "sales", "target": "ops",    "group": "junior", "value": 7 },
+    { "source": "sales", "target": "mgmt",   "group": "junior", "value": 3 },
+    { "source": "sales", "target": "left",   "group": "junior", "value": 22 },
+
+    { "source": "eng",   "target": "sales",  "group": "senior", "value": 3 },
+    { "source": "eng",   "target": "eng",    "group": "senior", "value": 45 },
+    { "source": "eng",   "target": "mktg",   "group": "senior", "value": 4 },
+    { "source": "eng",   "target": "ops",    "group": "senior", "value": 6 },
+    { "source": "eng",   "target": "mgmt",   "group": "senior", "value": 12 },
+    { "source": "eng",   "target": "left",   "group": "senior", "value": 5 },
+
+    { "source": "eng",   "target": "sales",  "group": "junior", "value": 6 },
+    { "source": "eng",   "target": "eng",    "group": "junior", "value": 58 },
+    { "source": "eng",   "target": "mktg",   "group": "junior", "value": 7 },
+    { "source": "eng",   "target": "ops",    "group": "junior", "value": 5 },
+    { "source": "eng",   "target": "mgmt",   "group": "junior", "value": 2 },
+    { "source": "eng",   "target": "left",   "group": "junior", "value": 17 },
+
+    { "source": "mktg",  "target": "sales",  "group": "senior", "value": 10 },
+    { "source": "mktg",  "target": "eng",    "group": "senior", "value": 3 },
+    { "source": "mktg",  "target": "mktg",   "group": "senior", "value": 28 },
+    { "source": "mktg",  "target": "ops",    "group": "senior", "value": 5 },
+    { "source": "mktg",  "target": "mgmt",   "group": "senior", "value": 9 },
+    { "source": "mktg",  "target": "left",   "group": "senior", "value": 5 },
+
+    { "source": "mktg",  "target": "sales",  "group": "junior", "value": 15 },
+    { "source": "mktg",  "target": "eng",    "group": "junior", "value": 4 },
+    { "source": "mktg",  "target": "mktg",   "group": "junior", "value": 35 },
+    { "source": "mktg",  "target": "ops",    "group": "junior", "value": 8 },
+    { "source": "mktg",  "target": "mgmt",   "group": "junior", "value": 2 },
+    { "source": "mktg",  "target": "left",   "group": "junior", "value": 16 },
+
+    { "source": "ops",   "target": "sales",  "group": "senior", "value": 4 },
+    { "source": "ops",   "target": "eng",    "group": "senior", "value": 3 },
+    { "source": "ops",   "target": "mktg",   "group": "senior", "value": 2 },
+    { "source": "ops",   "target": "ops",    "group": "senior", "value": 25 },
+    { "source": "ops",   "target": "mgmt",   "group": "senior", "value": 8 },
+    { "source": "ops",   "target": "left",   "group": "senior", "value": 3 },
+
+    { "source": "ops",   "target": "sales",  "group": "junior", "value": 7 },
+    { "source": "ops",   "target": "eng",    "group": "junior", "value": 5 },
+    { "source": "ops",   "target": "mktg",   "group": "junior", "value": 4 },
+    { "source": "ops",   "target": "ops",    "group": "junior", "value": 30 },
+    { "source": "ops",   "target": "mgmt",   "group": "junior", "value": 1 },
+    { "source": "ops",   "target": "left",   "group": "junior", "value": 13 }
+  ]
+}

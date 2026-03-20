@@ -1,0 +1,81 @@
+{
+  "sourceLabel": "Parent Income",
+  "targetLabel": "Child Income",
+  "groups": [
+    { "key": "black_men", "label": "Black men", "color": "#33ccff" },
+    { "key": "white_men", "label": "White men", "color": "#ffcc33" }
+  ],
+  "parentDistributions": {
+    "black_men": [0.3758, 0.2963, 0.1653, 0.1009, 0.0569],
+    "white_men": [0.1159, 0.1588, 0.2131, 0.2449, 0.2624]
+  },
+  "nodes": {
+    "source": [
+      { "id": "q5", "label": "Rich" },
+      { "id": "q4", "label": "Upper-middle" },
+      { "id": "q3", "label": "Middle" },
+      { "id": "q2", "label": "Lower-middle" },
+      { "id": "q1", "label": "Poor" }
+    ],
+    "target": [
+      { "id": "q5", "label": "Rich" },
+      { "id": "q4", "label": "Upper-middle" },
+      { "id": "q3", "label": "Middle" },
+      { "id": "q2", "label": "Lower-middle" },
+      { "id": "q1", "label": "Poor" }
+    ]
+  },
+  "flows": [
+    { "source": "q1", "target": "q1", "group": "white_men", "value": 0.313 },
+    { "source": "q1", "target": "q2", "group": "white_men", "value": 0.229 },
+    { "source": "q1", "target": "q3", "group": "white_men", "value": 0.202 },
+    { "source": "q1", "target": "q4", "group": "white_men", "value": 0.159 },
+    { "source": "q1", "target": "q5", "group": "white_men", "value": 0.097 },
+    { "source": "q2", "target": "q1", "group": "white_men", "value": 0.227 },
+    { "source": "q2", "target": "q2", "group": "white_men", "value": 0.204 },
+    { "source": "q2", "target": "q3", "group": "white_men", "value": 0.228 },
+    { "source": "q2", "target": "q4", "group": "white_men", "value": 0.206 },
+    { "source": "q2", "target": "q5", "group": "white_men", "value": 0.135 },
+    { "source": "q3", "target": "q1", "group": "white_men", "value": 0.169 },
+    { "source": "q3", "target": "q2", "group": "white_men", "value": 0.172 },
+    { "source": "q3", "target": "q3", "group": "white_men", "value": 0.232 },
+    { "source": "q3", "target": "q4", "group": "white_men", "value": 0.247 },
+    { "source": "q3", "target": "q5", "group": "white_men", "value": 0.180 },
+    { "source": "q4", "target": "q1", "group": "white_men", "value": 0.127 },
+    { "source": "q4", "target": "q2", "group": "white_men", "value": 0.137 },
+    { "source": "q4", "target": "q3", "group": "white_men", "value": 0.213 },
+    { "source": "q4", "target": "q4", "group": "white_men", "value": 0.272 },
+    { "source": "q4", "target": "q5", "group": "white_men", "value": 0.250 },
+    { "source": "q5", "target": "q1", "group": "white_men", "value": 0.100 },
+    { "source": "q5", "target": "q2", "group": "white_men", "value": 0.101 },
+    { "source": "q5", "target": "q3", "group": "white_men", "value": 0.162 },
+    { "source": "q5", "target": "q4", "group": "white_men", "value": 0.244 },
+    { "source": "q5", "target": "q5", "group": "white_men", "value": 0.393 },
+
+    { "source": "q1", "target": "q1", "group": "black_men", "value": 0.485 },
+    { "source": "q1", "target": "q2", "group": "black_men", "value": 0.279 },
+    { "source": "q1", "target": "q3", "group": "black_men", "value": 0.147 },
+    { "source": "q1", "target": "q4", "group": "black_men", "value": 0.064 },
+    { "source": "q1", "target": "q5", "group": "black_men", "value": 0.025 },
+    { "source": "q2", "target": "q1", "group": "black_men", "value": 0.394 },
+    { "source": "q2", "target": "q2", "group": "black_men", "value": 0.283 },
+    { "source": "q2", "target": "q3", "group": "black_men", "value": 0.188 },
+    { "source": "q2", "target": "q4", "group": "black_men", "value": 0.093 },
+    { "source": "q2", "target": "q5", "group": "black_men", "value": 0.042 },
+    { "source": "q3", "target": "q1", "group": "black_men", "value": 0.330 },
+    { "source": "q3", "target": "q2", "group": "black_men", "value": 0.264 },
+    { "source": "q3", "target": "q3", "group": "black_men", "value": 0.214 },
+    { "source": "q3", "target": "q4", "group": "black_men", "value": 0.126 },
+    { "source": "q3", "target": "q5", "group": "black_men", "value": 0.067 },
+    { "source": "q4", "target": "q1", "group": "black_men", "value": 0.271 },
+    { "source": "q4", "target": "q2", "group": "black_men", "value": 0.244 },
+    { "source": "q4", "target": "q3", "group": "black_men", "value": 0.226 },
+    { "source": "q4", "target": "q4", "group": "black_men", "value": 0.158 },
+    { "source": "q4", "target": "q5", "group": "black_men", "value": 0.100 },
+    { "source": "q5", "target": "q1", "group": "black_men", "value": 0.215 },
+    { "source": "q5", "target": "q2", "group": "black_men", "value": 0.203 },
+    { "source": "q5", "target": "q3", "group": "black_men", "value": 0.218 },
+    { "source": "q5", "target": "q4", "group": "black_men", "value": 0.190 },
+    { "source": "q5", "target": "q5", "group": "black_men", "value": 0.174 }
+  ]
+}
