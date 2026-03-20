@@ -4,6 +4,8 @@
  * computed in the vertex shader (matching NYT original approach).
  */
 
+import { RENDERER, STREAK } from './config.js?v=7';
+
 export class WebGLRenderer {
   constructor(canvas, config) {
     this.canvas = canvas;
@@ -35,8 +37,8 @@ export class WebGLRenderer {
     const attrs = particleSystem.getAttributes();
     const count = particleSystem.particles.length;
 
-    // Build color uniform array (up to 8 groups)
-    const maxGroups = 8;
+    // Build color uniform array
+    const maxGroups = RENDERER.maxColorGroups;
     const colorArray = new Float32Array(maxGroups * 3);
     colors.forEach((c, i) => {
       if (i >= maxGroups) return;

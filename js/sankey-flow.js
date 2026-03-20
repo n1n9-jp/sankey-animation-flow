@@ -3,25 +3,25 @@
  * Public API for the Animated Sankey Flow template.
  */
 
-import { computeLayout } from './layout.js?v=6';
-import { ParticleSystem } from './particle-system.js?v=6';
-import { WebGLRenderer } from './renderer-webgl.js?v=6';
-import { CanvasRenderer } from './renderer-canvas.js?v=6';
-import { Labels } from './labels.js?v=6';
+import { computeLayout } from './layout.js?v=7';
+import { ParticleSystem } from './particle-system.js?v=7';
+import { WebGLRenderer } from './renderer-webgl.js?v=7';
+import { CanvasRenderer } from './renderer-canvas.js?v=7';
+import { Labels } from './labels.js?v=7';
+import {
+  PARTICLE_DEFAULTS, LAYOUT_DEFAULTS, ANIM_DEFAULTS,
+  STREAK, RENDERER, MOBILE, UI, COUNTER_DISPLAY,
+} from './config.js?v=7';
 
 const DEFAULTS = {
-  width: 1050,
-  height: 500,
-  margin: { top: 20, right: 280, bottom: 10, left: 100 },
-  particleCount: 10000,
-  particleSize: 6,
-  animSpeed: 100, // lower = faster (ms divisor)
-  curvePoint: 0.37,
-  nodePadding: 0.3,
-  renderer: 'auto', // 'webgl', 'canvas', or 'auto'
-  autoPlay: false,
-  showReplayButton: true,
-  sourceFilter: null, // array of source node ids, or null for all
+  ...LAYOUT_DEFAULTS,
+  ...PARTICLE_DEFAULTS,
+  ...ANIM_DEFAULTS,
+  renderer: RENDERER.type,
+  autoPlay: UI.autoPlay,
+  showReplayButton: UI.showReplayButton,
+  counterDisplay: COUNTER_DISPLAY,
+  sourceFilter: null,
   isMobile: false,
   onComplete: null,
 };
@@ -48,10 +48,10 @@ export class SankeyFlow {
     this.container = null;
 
     // Detect mobile
-    if (window.innerWidth < 600) {
+    if (window.innerWidth < MOBILE.breakpoint) {
       this.options.isMobile = true;
-      this.options.margin.left = 60;
-      this.options.margin.right = 120;
+      this.options.margin.left = MOBILE.marginLeft;
+      this.options.margin.right = MOBILE.marginRight;
     }
   }
 
@@ -294,8 +294,8 @@ export class SankeyFlow {
     if (!this.isPlaying) return;
 
     const rawTime = performance.now() - this.startTime;
-    const animTimeK = this.options.isMobile ? 150 : this.options.animSpeed;
-    const time = rawTime / 20000 * 100 / animTimeK;
+    const animTimeK = this.options.isMobile ? MOBILE.animSpeed : this.options.animSpeed;
+    const time = rawTime / ANIM_DEFAULTS.animTimeScale * 100 / animTimeK;
 
     // Draw particles
     this.renderer.draw(time);
@@ -325,7 +325,7 @@ export class SankeyFlow {
       const settle = () => {
         if (remaining-- > 0) {
           const rawTime2 = performance.now() - this.startTime;
-          const time2 = rawTime2 / 20000 * 100 / animTimeK;
+          const time2 = rawTime2 / ANIM_DEFAULTS.animTimeScale * 100 / animTimeK;
           this.renderer.draw(time2);
           requestAnimationFrame(settle);
         }
@@ -341,7 +341,7 @@ export class SankeyFlow {
     const particles = this.particleSystem.particlesByEndTime;
     const endTimeValues = this.particleSystem.endTimeValues;
     const colors = this.data.groups.map(g => g.color);
-    const RECT_W = 15;
+    const RECT_W = STREAK.barWidth;
 
     // Find newly arrived particles
     const curEndIndex = d3.bisect(endTimeValues, time);
@@ -349,7 +349,7 @@ export class SankeyFlow {
       const p = particles[i];
       // Convert WebGL y to pixel y within canvas
       // clip y → pixel: (1 - clip_y) / 2 * innerHeight
-      const pixelY = (1 - (p.y1 + p.dy * 0.3)) / 2 * innerHeight;
+      const pixelY = (1 - (p.y1 + p.dy * STREAK.spreadMultiplier)) / 2 * innerHeight;
       this.streaking.push({
         eT: p.eT,
         pixelY,
@@ -358,11 +358,10 @@ export class SankeyFlow {
     }
 
     // Draw active streaks
-    const streakDuration = 200;
     this.streaking = this.streaking.filter(d => {
-      const t = (time - d.eT) / streakDuration * 30000;
+      const t = (time - d.eT) / STREAK.duration * 30000;
       ctx.fillStyle = colors[d.groupIndex] || '#999';
-      ctx.globalAlpha = Math.max(0, 1 - t * 0.3);
+      ctx.globalAlpha = Math.max(0, 1 - t * STREAK.fadeFactor);
       ctx.fillRect(
         innerWidth - RECT_W,
         d.pixelY - 0.5,

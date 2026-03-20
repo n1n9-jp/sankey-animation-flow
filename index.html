@@ -34,15 +34,11 @@
   <script src="https://d3js.org/d3.v7.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/regl@2.1.0/dist/regl.min.js"></script>
   <script type="module">
-    import { SankeyFlow } from './js/sankey-flow.js?v=6';
+    import { SankeyFlow } from './js/sankey-flow.js?v=7';
+    import { DATA_FILE } from './js/config.js?v=7';
 
-    const chart = new SankeyFlow('#chart', {
-      particleMode: 'exact',
-      particleScale: 1,
-      particleSize: 8,
-      showReplayButton: true,
-    });
-    await chart.init('data/department-transfer.json');
+    const chart = new SankeyFlow('#chart');
+    await chart.init(DATA_FILE);
     window.chart = chart;
   </script>
 </body>

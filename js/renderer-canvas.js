@@ -3,6 +3,8 @@
  * Used when WebGL is unavailable. Computes Bezier positions in JS.
  */
 
+import { STREAK } from './config.js?v=7';
+
 export class CanvasRenderer {
   constructor(canvas, config) {
     this.canvas = canvas;
@@ -61,7 +63,7 @@ export class CanvasRenderer {
       // Apply dy spread in curve region
       const dy2 = Math.abs(d.y1 - d.y0) * d.dy
         * smoothstep(0.37, 0.50, t)
-        * smoothstep(0.58, 0.50, t) * 0.3;
+        * smoothstep(0.58, 0.50, t) * STREAK.spreadMultiplier;
 
       const yFinal = y + d.dy + dy2;
 

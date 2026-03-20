@@ -7,6 +7,8 @@
  *   Target labels are INSIDE the band, counters are OUTSIDE to the right.
  */
 
+import { COUNTER_LAYOUT, LABEL_LAYOUT, COUNTER_DISPLAY } from './config.js?v=7';
+
 export class Labels {
   constructor(container, svg, layout, data, config) {
     this.container = container;
@@ -61,7 +63,7 @@ export class Labels {
       .append('div')
       .attr('class', 'sankey-source-label sankey-source-label-halo')
       .style('top', d => d.y + 'px')
-      .style('right', (this.config.width - margin.left + 8) + 'px')
+      .style('right', (this.config.width - margin.left + LABEL_LAYOUT.sourceLabelOffset) + 'px')
       .text(d => d.label);
 
     labelDiv.selectAll('.sankey-source-label-fg')
@@ -70,7 +72,7 @@ export class Labels {
       .append('div')
       .attr('class', 'sankey-source-label')
       .style('top', d => d.y + 'px')
-      .style('right', (this.config.width - margin.left + 8) + 'px')
+      .style('right', (this.config.width - margin.left + LABEL_LAYOUT.sourceLabelOffset) + 'px')
       .text(d => d.label);
   }
 
@@ -88,15 +90,15 @@ export class Labels {
       .append('div')
       .attr('class', 'sankey-target-label')
       .style('top', d => d.y + 'px')
-      .style('right', (this.config.width - bandRight + 20) + 'px')
+      .style('right', (this.config.width - bandRight + LABEL_LAYOUT.targetLabelOffset) + 'px')
       .text(d => d.label);
   }
 
   renderCounterHeaders() {
     const { margin } = this.config;
     const groups = this.data.groups;
-    const colWidth = 70;
-    const countersLeft = margin.left + this.layout.innerWidth + 15;
+    const { colWidth, offsetFromBand, headerFontSize, headerFontWeight } = COUNTER_LAYOUT;
+    const countersLeft = margin.left + this.layout.innerWidth + offsetFromBand;
 
     const headerDiv = this.container.append('div')
       .attr('class', 'sankey-labels sankey-counter-headers');
@@ -109,8 +111,8 @@ export class Labels {
         .style('left', (countersLeft + gi * colWidth) + 'px')
         .style('width', colWidth + 'px')
         .style('color', group.color)
-        .style('font-size', '9px')
-        .style('font-weight', '700')
+        .style('font-size', headerFontSize)
+        .style('font-weight', headerFontWeight)
         .style('text-transform', 'uppercase')
         .style('text-align', 'center')
         .style('line-height', '1.3')
@@ -124,8 +126,8 @@ export class Labels {
     const { targetPositions } = this.layout;
     const { margin } = this.config;
     const groups = this.data.groups;
-    const colWidth = 70;
-    const countersLeft = margin.left + this.layout.innerWidth + 15;
+    const { colWidth, offsetFromBand } = COUNTER_LAYOUT;
+    const countersLeft = margin.left + this.layout.innerWidth + offsetFromBand;
 
     const counterDiv = this.container.append('div')
       .attr('class', 'sankey-labels sankey-counters');
@@ -158,6 +160,7 @@ export class Labels {
   updateCounters(counts) {
     const groups = this.data.groups;
     const targetNodes = this.data.nodes.target;
+    const display = this.config.counterDisplay || COUNTER_DISPLAY;
 
     groups.forEach(group => {
       let groupTotal = 0;
@@ -171,9 +174,19 @@ export class Labels {
         if (!el) return;
 
         const count = counts[group.key][tNode.id] || 0;
-        el.numEl.text(d3.format(',')(count));
-        if (groupTotal > 0) {
+
+        if (display === 'count' || display === 'both') {
+          el.numEl.text(d3.format(',')(count));
+        } else {
+          el.numEl.text('');
+        }
+
+        if ((display === 'percent' || display === 'both') && groupTotal > 0) {
           el.pctEl.text(d3.format('.0%')(count / groupTotal));
+        } else if (display === 'percent' && groupTotal === 0) {
+          el.pctEl.text('');
+        } else if (display === 'count') {
+          el.pctEl.text('');
         }
       });
     });
